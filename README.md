@@ -1,4 +1,4 @@
-# Hiranandani Maitri Park landing page
+# Casagrand Suncity Phase 3 landing page
 
 A Next.js App Router and Tailwind CSS implementation of the Suncity landing page.
 
