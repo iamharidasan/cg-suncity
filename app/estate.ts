@@ -75,11 +75,10 @@ export const moments = [
 ] as const;
 
 export const locations = [
-  ["Metro Line 2B", "At doorstep"],
-  ["Eastern Freeway", "2 min"],
-  ["Eastern Expressway", "5 min"],
-  ["Santacruz–Chembur Link Road", "6 min"],
-  ["Bandra–Kurla Complex (BKC)", "20 min"],
-  ["Bombay Presidency Golf Club", "1.8 km"],
-  ["Chhatrapati Shivaji Intl. Airport", "25 min"],
+  ["Chocolate Kids Play School", "2 mins"],
+  ["Learn Hub – Preschool", "8 mins"],
+  ["Peekaboo Play School & Learning Centre", "12 mins"],
+  ["RiDi Mindz International Preschool", "15 mins"],
+  ["Sparkle Montessori Preschool", "12 mins"],
+  ["Kidz Wonder World Preschool", "12 mins"],
 ] as const;

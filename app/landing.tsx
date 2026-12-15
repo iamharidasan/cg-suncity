@@ -115,10 +115,10 @@ function ResidenceDetails({ residence, onPricing }: { residence: Residence; onPr
     <>
       <p className="residence-tag">{residence.tag}</p>
       <h3 className="residence-title">{residence.name}</h3>
-      <div className="residence-row flex items-center justify-between">
+      {/* <div className="residence-row flex items-center justify-between">
         <span>Carpet Area</span>
         <b>{residence.area}</b>
-      </div>
+      </div> */}
       <div className="residence-row flex items-center justify-between">
         <span>Pricing</span>
         <button
