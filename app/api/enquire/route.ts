@@ -9,8 +9,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: enquiryError }, { status: 400 });
   }
 
-  const endpoint = process.env.CRM_ENDPOINT;
-  if (!endpoint) return NextResponse.json({ demo: true });
+  const endpoint = process.env.CRM_ENDPOINT?.trim();
+  const project = process.env.CRM_PROJECT_ID?.trim();
+
+  if (!endpoint || !project) {
+    return NextResponse.json(
+      { error: "The enquiry form is temporarily unavailable. Please try again later." },
+      { status: 503 },
+    );
+  }
 
   try {
     const response = await fetch(endpoint, {
@@ -18,7 +25,7 @@ export async function POST(request: Request) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...enquiry,
-        project: "Hiranandani Maitri Park",
+        project,
         timestamp: new Date().toISOString(),
       }),
       signal: AbortSignal.timeout(8000),
