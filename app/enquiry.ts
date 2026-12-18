@@ -1,11 +1,14 @@
+import { isSupportedCountry, parsePhoneNumberFromString } from "libphonenumber-js/min";
+
 export const enquiryError =
-  "Please share your name, a valid mobile number with at least 10 digits, and accept the consent.";
+  "Please share your name, a valid mobile number, and accept the consent.";
 
 export const trackingKeys = ["utm_campaign", "utm_content", "utm_medium", "utm_source", "utm_term", "gclid"] as const;
 
 type EnquiryInput = {
   name?: unknown;
   phone?: unknown;
+  country?: unknown;
   email?: unknown;
   consent?: unknown;
   source?: unknown;
@@ -18,22 +21,22 @@ export type Interest = "general" | "brochure" | "pricing";
 export const consentLabel =
   "I agree and authorize team to contact me. This will override the registry with DNC / NDNC";
 
-function normalizeMobile(value: unknown) {
-  if (typeof value !== "string") return null;
-  const number = value.replace(/[\s().-]/g, "");
-  if (/^0?[1-9]\d{9}$/.test(number)) return `+91${number.slice(-10)}`;
-  const international = number.replace(/^(?:00|\+)/, "");
-  if (!/^[1-9]\d{9,14}$/.test(international)) return null;
-  if (international.startsWith("91") && international.length !== 12) return null;
-  return `+${international}`;
+export function parseMobile(value: unknown, country: unknown = "IN") {
+  if (typeof value !== "string" || typeof country !== "string" || !isSupportedCountry(country)) return null;
+  const number = value.replace(/[\s().-]/g, "").replace(/^00/, "+");
+  if (!/^\+?\d{1,17}$/.test(number)) return null;
+  const phone = parsePhoneNumberFromString(number, country);
+  if (!phone?.isPossible() || phone.number.length > 16) return null;
+  if (phone.countryCallingCode === "91" && !/^[1-9]\d{9}$/.test(phone.nationalNumber)) return null;
+  return phone;
 }
 
 export function validateEnquiry(input: unknown) {
   if (!input || typeof input !== "object") return null;
 
-  const { name, phone, email, consent, source, interest, apartment, tracking } = input as EnquiryInput;
+  const { name, phone, country, email, consent, source, interest, apartment, tracking } = input as EnquiryInput;
   const fullName = typeof name === "string" ? name.trim() : "";
-  const mobile = normalizeMobile(phone);
+  const mobile = parseMobile(phone, country);
   const emailAddress = typeof email === "string" ? email.trim() : "";
 
   if (
@@ -54,7 +57,7 @@ export function validateEnquiry(input: unknown) {
 
   return {
     name: fullName,
-    phone: mobile,
+    phone: mobile.number,
     email: emailAddress,
     consent: true,
     source: source === "popup" ? "popup" : "cinematic-landing",

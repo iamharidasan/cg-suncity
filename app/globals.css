@@ -1320,3 +1320,230 @@ main [id] {
     animation: none;
   }
 }
+
+/* Apartment pricing */
+.price-banner {
+  gap: clamp(20px, 3vw, 48px);
+  padding: 26px 16px;
+  text-align: center;
+}
+.price-banner s {
+  color: #e7e4da;
+  font-size: clamp(15px, 1.35vw, 20px);
+  font-weight: 300;
+}
+.price-banner strong {
+  padding-left: clamp(20px, 3vw, 48px);
+  border-left: 1px solid #d8c58f70;
+  font-size: clamp(19px, 1.85vw, 28px);
+  font-weight: 600;
+}
+.price-banner strong span {
+  color: #f2d48a;
+  white-space: nowrap;
+}
+.price-table {
+  color: var(--color-ink-soft);
+  font-size: clamp(14px, 1.16vw, 17px);
+  font-variant-numeric: tabular-nums;
+}
+.price-table :is(th, td) {
+  padding: 22px clamp(10px, 1.8vw, 28px);
+  border-bottom: 1px solid var(--color-rule);
+}
+.price-table thead th {
+  padding-block: 16px;
+  background: var(--color-ivory);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.price-table tbody :is(th, td:last-child) {
+  color: var(--color-gold-panel);
+  font-weight: 600;
+}
+@media (max-width: 800px) {
+  .price-banner {
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 10px;
+  }
+  .price-banner strong {
+    border-left: 0;
+    padding: 0;
+  }
+  .price-table thead {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .price-table, .price-table tbody, .price-table tr, .price-table tbody th {
+    display: block;
+  }
+  .price-table tbody th {
+    background: var(--color-ivory);
+    padding: 14px;
+    font-size: 17px;
+  }
+  .price-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: right;
+    padding: 12px 14px;
+    font-size: clamp(13px, 3.5vw, 15px);
+  }
+  .price-table td::before {
+    content: attr(data-label);
+    color: var(--color-ink-soft);
+    font-weight: 400;
+    text-align: left;
+  }
+}
+
+/* Film slider */
+.video-track {
+  --gap: clamp(16px, 2vw, 28px);
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.video-slide {
+  scroll-snap-align: start;
+}
+.video-slide:focus-visible {
+  outline-offset: -3px;
+}
+.video-preview {
+  background: var(--color-gold-panel);
+}
+.video-preview img {
+  transition: transform 0.7s var(--ease-estate);
+}
+.video-play {
+  width: clamp(50px, 4.2vw, 64px);
+  aspect-ratio: 1;
+  background: #102f39bf;
+  border: 1px solid #fff9;
+  color: white;
+  transition: background 0.25s;
+}
+.video-slide:is(:hover, :focus-visible) img {
+  transform: scale(1.06);
+}
+.video-slide:is(:hover, :focus-visible) .video-play {
+  background: var(--color-brass);
+}
+.video-caption {
+  gap: 14px;
+  padding: 18px 0 6px;
+  color: var(--color-gold-panel);
+  font-size: clamp(17px, 1.45vw, 22px);
+}
+.video-caption span {
+  color: #946923;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  padding-right: 14px;
+  border-right: 1px solid var(--color-rule);
+}
+.video-nav {
+  margin-top: 24px;
+}
+.video-progress {
+  height: 3px;
+  position: relative;
+  top: -1px;
+  transition: transform 0.35s var(--ease-estate);
+}
+.video-nav button, .video-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.video-nav button {
+  color: var(--color-gold-panel);
+  border: 1px solid currentColor;
+}
+.video-nav button:enabled:hover {
+  background: var(--color-gold-panel);
+  color: white;
+}
+.video-nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.video-dialog {
+  margin: auto;
+  width: min(94vw, 1060px, calc((94dvh - 56px) * 16 / 9));
+  color: white;
+  background: #101c20;
+  border: 0;
+  padding: 0;
+}
+.video-dialog::backdrop {
+  background: #080b0deb;
+}
+.video-toolbar {
+  padding: 6px 8px 6px 18px;
+}
+.video-toolbar button:hover {
+  background: #ffffff20;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .video-track {
+    scroll-behavior: smooth;
+  }
+}
+@media (max-width: 960px) {
+  .video-track {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+}
+@media (max-width: 620px) {
+  .video-track {
+    grid-auto-columns: 100%;
+  }
+}
+
+/* International phone field */
+.phone-field {
+  min-width: 0;
+  border-bottom: 1px solid #fbf8f18c;
+}
+.phone-field:focus-within {
+  border-color: white;
+}
+.phone-field input {
+  min-width: 0;
+  border-bottom: 0;
+}
+.dial-code {
+  margin-right: 12px;
+  padding-inline: 2px 14px;
+}
+.dial-code::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  height: 20px;
+  border-right: 1px solid #fbf8f18c;
+}
+.dial-code:focus-within {
+  outline: 2px solid var(--color-brass-soft);
+  outline-offset: 2px;
+}
+.dial-code select {
+  color: var(--color-ink);
+  background: white;
+  font-size: 16px;
+}
