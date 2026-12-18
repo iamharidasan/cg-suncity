@@ -1,10 +1,9 @@
 export const navigation = [
   ["Overview", "overview"],
-  ["Pricing", "pricing"],
+  ["Videos", "videos"],
   ["Residences", "residences"],
   ["Amenities", "zones"],
   ["Moments", "gallery"],
-  ["Videos", "videos"],
   ["Location", "location"],
 ] as const;
 

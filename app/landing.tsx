@@ -347,6 +347,8 @@ export function Landing({ countries }: { countries: CountryOption[] }) {
 
         <Pricing />
 
+        <VideoGallery />
+
         <section id="residences" className="section-space bg-bone" aria-labelledby="residences-title">
           <div className="shell">
             <Heading id="residences-title" first="Every residence is a masterpiece," second="primed for a life of distinction." />
@@ -397,8 +399,6 @@ export function Landing({ countries }: { countries: CountryOption[] }) {
           </div>
         </div>
         <Gallery />
-        <VideoGallery />
-
         <section id="location" className="section-space bg-ivory" aria-labelledby="location-title">
           <div className="shell">
             <Heading id="location-title" first="A location that claims" second="the finest for you." />
