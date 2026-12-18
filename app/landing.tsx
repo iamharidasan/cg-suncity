@@ -264,7 +264,7 @@ function Footer() {
 
 export function Landing() {
   const [residence, setResidence] = useState<Residence | null>(null);
-  const [interest, setInterest] = useState<Interest | null>(null);
+  const [enquiry, setEnquiry] = useState<{ interest: Interest; apartment?: string } | null>(null);
   const leadDialog = useRef<HTMLDialogElement>(null);
   const residenceDialog = useRef<HTMLDialogElement>(null);
 
@@ -275,12 +275,12 @@ export function Landing() {
 
   useEffect(() => {
     const dialog = leadDialog.current;
-    if (interest && dialog && !dialog.open) dialog.showModal();
-  }, [interest]);
+    if (enquiry && dialog && !dialog.open) dialog.showModal();
+  }, [enquiry]);
 
-  function openEnquiry(nextInterest: Interest) {
+  function openEnquiry(interest: Interest, apartment?: string) {
     residenceDialog.current?.close();
-    setInterest(nextInterest);
+    setEnquiry({ interest, apartment });
   }
 
   return (
@@ -370,7 +370,7 @@ export function Landing() {
                     <span className="residence-cta absolute">View Residence →</span>
                   </button>
                   <div className="residence-card-details pointer-events-none relative">
-                    <ResidenceDetails residence={item} onPricing={() => openEnquiry("pricing")} />
+                    <ResidenceDetails residence={item} onPricing={() => openEnquiry("pricing", item.name)} />
                   </div>
                 </article>
               ))}
@@ -475,7 +475,7 @@ export function Landing() {
             />
             <div className="residence-preview-shade pointer-events-none absolute inset-0" />
             <div className="residence-preview-details absolute">
-              <ResidenceDetails residence={residence} onPricing={() => openEnquiry("pricing")} />
+              <ResidenceDetails residence={residence} onPricing={() => openEnquiry("pricing", residence.name)} />
             </div>
             <button
               type="button"
@@ -493,7 +493,7 @@ export function Landing() {
         ref={leadDialog}
         className="lead-dialog"
         aria-label="Register your interest"
-        onClose={() => setInterest(null)}
+        onClose={() => setEnquiry(null)}
         onClick={(event) => {
           if (event.target === event.currentTarget) leadDialog.current?.close();
         }}
@@ -507,7 +507,7 @@ export function Landing() {
           >
             ✕
           </button>
-          {interest && <LeadForm popup interest={interest} />}
+          {enquiry && <LeadForm popup {...enquiry} />}
         </div>
       </dialog>
     </>

@@ -15,13 +15,24 @@ Open `http://localhost:3000/`. Run `npm run build` and then `npm start` for a pr
 
 ## Enquiry forms
 
-The embedded form and enquiry dialog submit through `POST /api/enquire`. Copy `.env.example` to `.env.local` for local setup and set both server-side variables in each staging or production environment:
+The embedded form and the general, brochure and pricing popups submit to `POST /api/enquire`. The server sends one JSON POST to Salesforce LeadGen. Copy `.env.example` to `.env.local` and set the same variables on the deployment server. Restart the server after changes. Keep the full URL private and never use a `NEXT_PUBLIC_` prefix.
 
-- `CRM_ENDPOINT`: the approved CRM intake URL for that environment.
-- `CRM_PROJECT_ID`: the exact Suncity Phase 3 identifier or project key accepted by that CRM. It is sent in the existing `project` field.
+| Variable | Value |
+| --- | --- |
+| `CRM_ENDPOINT` | Required full HTTPS LeadGen URL including exactly one `?APIKey=...` with the confirmed, URL-encoded key. |
+| `CRM_PROJECT_ID` | Required exact value Salesforce expects for `Project_Interested__c` for Casagrand Suncity Phase 3. |
+| `CRM_CAMPAIGN_ID` | Optional Salesforce `Campaign__c` ID. Independent of the URL's `utm_campaign`. |
+| `CRM_COMPANY` | Optional `Company` value if required by the CRM. |
 
-If either setting is missing or blank, the route returns `503` and the form shows an error instead of confirming delivery. The endpoint receives a JSON POST with name, phone, email, consent, source, interest, project and timestamp. A CRM `2xx` response opens the confirmation page; before launch, confirm that a marked staging enquiry is actually visible under the correct project in the destination CRM.
+### Lead mapping
 
-The brochure button opens the same enquiry dialog, with the brochure interest recorded for the configured CRM.
+- Ten-digit local numbers use `+91`. International visitors should include their country code, e.g. `+1` or `0044`. Indian numbers use `Domestic-Digital` and other country codes use `NRI-Digital`. The secondary and tertiary sources are always `Aggregators` and `Chennai Properties`.
+- The final word of the name becomes `LastName`, with preceding words in `FirstName`. Email is optional. Consent is required before forwarding.
+- `UnitType` is `Residential`. Pricing requests include the selected `2BHK`, `3BHK` or `4BHK`. The form location and enquiry type go into `Message_website__c`. The forms do not collect a budget or locality, so these fields are omitted.
+- The page query parameters `utm_campaign`, `utm_content`, `utm_medium`, `utm_source`, `utm_term` and `gclid` populate the matching Salesforce fields when present. Other query parameters cannot override CRM routing.
+
+Invalid submissions return 400 and missing or malformed configuration returns 503. The route returns 502 on timeout, HTTP failure or CRM rejection. Successful submissions open `/thank-you`. Before launch, check one approved staging submission in Salesforce and verify the project, sources and the actual LeadGen response format.
+
+Run `node --test tests/salesforce.test.mjs` with Node 22.18+ or Node 24 for the offline CRM tests. No credentials are required.
 
 The images, brand fonts, logos and walkthrough film used by this implementation are served locally from `public/media`. The source for those assets is the reference website.

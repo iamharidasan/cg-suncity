@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { enquiryError, validateEnquiry } from "../../enquiry";
+import { leadAccepted, leadPayload, salesforceConfig } from "./salesforce";
 
 export async function POST(request: Request) {
   const input = await request.json().catch(() => null);
@@ -9,10 +10,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: enquiryError }, { status: 400 });
   }
 
-  const endpoint = process.env.CRM_ENDPOINT?.trim();
-  const project = process.env.CRM_PROJECT_ID?.trim();
-
-  if (!endpoint || !project) {
+  const config = salesforceConfig();
+  if (!config) {
     return NextResponse.json(
       { error: "The enquiry form is temporarily unavailable. Please try again later." },
       { status: 503 },
@@ -20,18 +19,15 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(config.endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...enquiry,
-        project,
-        timestamp: new Date().toISOString(),
-      }),
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      redirect: "error",
+      body: JSON.stringify(leadPayload(enquiry, config)),
       signal: AbortSignal.timeout(8000),
     });
 
-    if (response.ok) return NextResponse.json({ demo: false });
+    if (await leadAccepted(response)) return NextResponse.json({ success: true });
   } catch {
     // Keep the form open when the configured CRM is temporarily unavailable.
   }

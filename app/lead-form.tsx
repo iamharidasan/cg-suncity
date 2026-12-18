@@ -2,9 +2,11 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { consentLabel, validateEnquiry, type Interest } from "./enquiry";
+import { consentLabel, trackingKeys, validateEnquiry, type Interest } from "./enquiry";
 
-export function LeadForm({ popup = false, interest = "general" }: { popup?: boolean; interest?: Interest }) {
+type LeadFormProps = { popup?: boolean; interest?: Interest; apartment?: string };
+
+export function LeadForm({ popup = false, interest = "general", apartment }: LeadFormProps) {
   const id = useId();
   const router = useRouter();
   const [error, setError] = useState("");
@@ -22,6 +24,7 @@ export function LeadForm({ popup = false, interest = "general" }: { popup?: bool
       return;
     }
 
+    const params = new URLSearchParams(window.location.search);
     const payload = validateEnquiry({
       name: form.get("name"),
       phone: form.get("phone"),
@@ -29,6 +32,8 @@ export function LeadForm({ popup = false, interest = "general" }: { popup?: bool
       consent: form.has("consent"),
       source: popup ? "popup" : "cinematic-landing",
       interest,
+      apartment,
+      tracking: Object.fromEntries(trackingKeys.map((key) => [key, params.get(key)])),
     });
 
     if (!payload) {
@@ -48,7 +53,7 @@ export function LeadForm({ popup = false, interest = "general" }: { popup?: bool
         setError(result.error || "We couldn’t send your enquiry. Please try again.");
         return;
       }
-      router.push(`/maitriparklanding/thank-you.html${result.demo ? "?demo=1" : ""}`);
+      router.push("/thank-you");
     } catch {
       setError("We couldn’t send your enquiry. Please try again.");
     } finally {
@@ -63,7 +68,7 @@ export function LeadForm({ popup = false, interest = "general" }: { popup?: bool
         <label className="sr-only" htmlFor={`${id}-name`}>Full Name</label>
         <input id={`${id}-name`} name="name" type="text" autoComplete="name" placeholder="Name" maxLength={120} required />
         <label className="sr-only" htmlFor={`${id}-phone`}>Phone</label>
-        <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="Mobile" maxLength={25} required />
+        <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="Mobile (+code for NRI)" maxLength={25} required />
         <label className="sr-only" htmlFor={`${id}-email`}>Email</label>
         <input id={`${id}-email`} name="email" type="email" autoComplete="email" placeholder="Email Id" maxLength={254} />
       </div>
