@@ -26,7 +26,7 @@ The embedded form and the general, brochure and pricing popups submit to `POST /
 
 ### Lead mapping
 
-- Ten-digit local numbers use `+91`. International visitors should include their country code, e.g. `+1` or `0044`. Indian numbers use `Domestic-Digital` and other country codes use `NRI-Digital`. The secondary and tertiary sources are always `Aggregators` and `Chennai Properties`.
+- Both forms default to India (`+91`). Select a country and enter a national number, or paste an international number starting with `+` or `00`. The server validates the normalized number before sending it to Salesforce. Indian numbers use `Domestic-Digital` and other country codes use `NRI-Digital`. The secondary and tertiary sources are always `Aggregators` and `Chennai Properties`.
 - The final word of the name becomes `LastName`, with preceding words in `FirstName`. Email is optional. Consent is required before forwarding.
 - `UnitType` is `Residential`. Pricing requests include the selected `2BHK`, `3BHK` or `4BHK`. The form location and enquiry type go into `Message_website__c`. The forms do not collect a budget or locality, so these fields are omitted.
 - The page query parameters `utm_campaign`, `utm_content`, `utm_medium`, `utm_source`, `utm_term` and `gclid` populate the matching Salesforce fields when present. Other query parameters cannot override CRM routing.

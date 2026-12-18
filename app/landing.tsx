@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Interest } from "./enquiry";
 import { facts, locations, navigation, residences, zones, type Residence } from "./estate";
-import { LeadForm } from "./lead-form";
+import { LeadForm, type CountryOption } from "./lead-form";
+import { Pricing } from "./pricing";
+import { VideoGallery } from "./video-gallery";
 import { Gallery, Hero, SectionMotion } from "./motion";
 
 function Heading({ first, second, id }: { first: string; second: string; id: string }) {
@@ -262,7 +264,7 @@ function Footer() {
   );
 }
 
-export function Landing() {
+export function Landing({ countries }: { countries: CountryOption[] }) {
   const [residence, setResidence] = useState<Residence | null>(null);
   const [enquiry, setEnquiry] = useState<{ interest: Interest; apartment?: string } | null>(null);
   const leadDialog = useRef<HTMLDialogElement>(null);
@@ -343,6 +345,8 @@ export function Landing() {
           </div>
         </section>
 
+        <Pricing />
+
         <section id="residences" className="section-space bg-bone" aria-labelledby="residences-title">
           <div className="shell">
             <Heading id="residences-title" first="Every residence is a masterpiece," second="primed for a life of distinction." />
@@ -393,6 +397,7 @@ export function Landing() {
           </div>
         </div>
         <Gallery />
+        <VideoGallery />
 
         <section id="location" className="section-space bg-ivory" aria-labelledby="location-title">
           <div className="shell">
@@ -425,6 +430,8 @@ export function Landing() {
               </a> */}
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4786.581683628805!2d80.15090099999999!3d12.8402177!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52591eac531625%3A0x7ae38819678ea3a2!2sCasagrand%20Suncity!5e1!3m2!1sen!2sin!4v1797313393189!5m2!1sen!2sin"
+                className="max-w-full"
+                title="Casagrand Suncity location"
                 width="600"
                 height="450"
                 style={{ border: 0 }}
@@ -450,7 +457,7 @@ export function Landing() {
               <h2 id="enquiry-title" className="enquiry-title font-light">
                 Get in touch for more information
               </h2>
-              <LeadForm />
+              <LeadForm countries={countries} />
             </div>
           </div>
         </section>
@@ -507,7 +514,7 @@ export function Landing() {
           >
             ✕
           </button>
-          {enquiry && <LeadForm popup {...enquiry} />}
+          {enquiry && <LeadForm countries={countries} popup {...enquiry} />}
         </div>
       </dialog>
     </>

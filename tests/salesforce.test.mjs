@@ -42,6 +42,26 @@ test("country codes survive client and server validation", () => {
   assert.equal(lead.utm_campaign__c, undefined);
 });
 
+test("national numbers use the selected country and keep one calling code in Salesforce", () => {
+  for (const [country, phone, expected] of [
+    ["IN", "98765 43210", "+919876543210"],
+    ["AE", "050 123 4567", "+971501234567"],
+    ["GB", "020 7946 0018", "+442079460018"],
+    ["SG", "8123 4567", "+6581234567"],
+    ["US", "202 555 0123", "+12025550123"],
+    ["GB", "+44 20 7946 0018", "+442079460018"],
+    ["IN", "0065 8123 4567", "+6581234567"],
+  ]) {
+    const client = validateEnquiry({ ...input, country, phone });
+    const lead = leadPayload(validateEnquiry(client), config);
+    assert.equal(lead.MobilePhone, expected);
+    assert.equal(lead.LeadSource, expected.startsWith("+91") ? "Domestic-Digital" : "NRI-Digital");
+  }
+  assert.equal(validateEnquiry({ ...input, country: "XX" }), null);
+  assert.equal(validateEnquiry({ ...input, country: "IN", phone: "987654321" }), null);
+  assert.equal(validateEnquiry({ ...input, country: "SG", phone: "123" }), null);
+});
+
 test("invalid enquiries are rejected before CRM delivery", () => {
   for (const invalid of [{ consent: false }, { phone: "123" }, { name: " " }, { email: "invalid" }]) {
     assert.equal(validateEnquiry({ ...input, ...invalid }), null);
