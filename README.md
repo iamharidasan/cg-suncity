@@ -15,7 +15,12 @@ Open `http://localhost:3000/`. Run `npm run build` and then `npm start` for a pr
 
 ## Enquiry forms
 
-The embedded form and enquiry dialog validate submissions through `POST /api/enquire`. Define `CRM_ENDPOINT` in `.env.local` to forward valid submissions to a CRM. The endpoint receives a JSON POST with the name, phone, email, consent, source, interest, project and timestamp. A successful 2xx response opens the enquiry confirmation page. Without a configured endpoint, valid forms show a demo confirmation and submissions are discarded.
+The embedded form and enquiry dialog submit through `POST /api/enquire`. Copy `.env.example` to `.env.local` for local setup and set both server-side variables in each staging or production environment:
+
+- `CRM_ENDPOINT`: the approved CRM intake URL for that environment.
+- `CRM_PROJECT_ID`: the exact Suncity Phase 3 identifier or project key accepted by that CRM. It is sent in the existing `project` field.
+
+If either setting is missing or blank, the route returns `503` and the form shows an error instead of confirming delivery. The endpoint receives a JSON POST with name, phone, email, consent, source, interest, project and timestamp. A CRM `2xx` response opens the confirmation page; before launch, confirm that a marked staging enquiry is actually visible under the correct project in the destination CRM.
 
 The brochure button opens the same enquiry dialog, with the brochure interest recorded for the configured CRM.
 
